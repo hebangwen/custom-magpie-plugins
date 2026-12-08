@@ -1,0 +1,22 @@
+diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+index c094368..e70d502 100644
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -4243,6 +4243,17 @@ vk_device ggml_vk_get_device(size_t idx) {
+         device->suballocation_block_size = std::min(device->suballocation_block_size, device->max_memory_allocation_size);
+ 
+         device->subgroup_size = subgroup_props.subgroupSize;
++        // Adreno advertises subgroupSize 128 while minSubgroupSize is 64. Shaders built for 128 lanes
++        // fault the a6xx command ring as soon as a prefill batch spreads across more than one row of
++        // workgroups: the kernel logs "gpu fault ... status 00E41005" and Vulkan hands back
++        // VK_ERROR_DEVICE_LOST, killing the whole device. Generation (single-token) never trips it,
++        // which is why short replies look fine and any real prompt dies.
++        // Pinning the backend to the 64 lane mode keeps prefill off that path. Set
++        // GGML_VK_ADRENO_SUBGROUP128=1 to opt back out (e.g. once a driver release fixes it).
++        if (device->vendor_id == VK_VENDOR_ID_QUALCOMM && device->subgroup_size > 64 &&
++            !getenv("GGML_VK_ADRENO_SUBGROUP128")) {
++            device->subgroup_size = 64;
++        }
+         device->subgroup_size_log2 = uint32_t(log2f(float(device->subgroup_size)));
+         device->uma = device->properties.deviceType == vk::PhysicalDeviceType::eIntegratedGpu;
+         if (sm_builtins) {

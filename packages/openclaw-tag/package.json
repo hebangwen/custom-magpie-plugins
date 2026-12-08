@@ -1,0 +1,15 @@
+{
+  "name": "magpie-plugin-openclaw-tag",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Identify and log OpenClaw traffic in the magpie gateway",
+  "magpie": {
+    "hooks": "openclaw.hooks.js",
+    "options": {
+      "markers": ["openclaw"],
+      "logFile": "~/.magpie/openclaw-traffic/requests.jsonl"
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "magpie-llamacpp-gate",
+  "version": "0.1.0",
+  "description": "Gate a shared llama-server behind a readiness barrier, so requests queue during model warm-up instead of failing with 503",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "llama.cpp",
+    "llamacpp",
+    "gguf",
+    "local"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "magpie": {
+    "maxConcurrency": 4
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "magpie-plugin-openclaw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenClaw's mark in magpie's Usage and Routing views, and its model field on the Agents page",
+  "magpie": {
+    "agent": "./openclaw.agent.mjs"
+  },
+  "files": [
+    "openclaw.agent.mjs",
+    "icon/openclaw.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "openclaw"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "magpie-plugin-responses-max-output",
+  "version": "0.1.0",
+  "description": "Magpie gateway middleware: a Responses request that names no max_output_tokens gets one, so a vendor whose fallback is 1024 stops truncating long replies",
+  "type": "module",
+  "files": [
+    "max-output.middleware.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "middleware",
+    "responses",
+    "max_output_tokens"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./max-output.middleware.js",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz48dGV4dCB4PSI3IiB5PSIyNyIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2Y1OWUwYiI+MTAyNDwvdGV4dD48cGF0aCBkPSJNMTEgNDBoMzAiIHN0cm9rZT0iI2Y5ZmFmYiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDIgMzNsOSA3LTkgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjlmYWZiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjciIHk9IjU4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmaWxsPSIjOWNhM2FmIj44MTkyPC90ZXh0Pjwvc3ZnPg==",
+    "options": {
+      "providers": [
+        "friday"
+      ],
+      "maxOutputTokens": 8192
+    }
+  }
+}

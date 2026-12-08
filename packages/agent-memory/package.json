@@ -1,0 +1,46 @@
+{
+  "name": "magpie-agent-memory",
+  "version": "0.1.0",
+  "description": "Every local agent's past sessions (dsh, codex, claude, opencode, openclaw, zcode, qoder, workbuddy) indexed into bge-m3 embeddings and offered to every agent as MCP memory-recall tools",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "bin",
+    "page",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "index": "node bin/index.mjs",
+    "reembed": "node bin/index.mjs --reembed"
+  },
+  "keywords": [
+    "magpie",
+    "mcp",
+    "memory",
+    "rag",
+    "embedding",
+    "bge-m3",
+    "dsh",
+    "codex",
+    "opencode",
+    "claude",
+    "openclaw",
+    "zcode",
+    "qoder",
+    "workbuddy"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlYTVlOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdjM2FlZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNnKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTI1IDE4Yy01IDAtOCA0LTggOCAwIDEtMyAyLTMgNiAwIDMgMiA0IDIgNCAwIDUgNCA4IDkgOGgzVjE4eiIvPgo8cGF0aCBkPSJNMzkgMThjNSAwIDggNCA4IDggMCAxIDMgMiAzIDYgMCAzLTIgNC0yIDQgMCA1LTQgOC05IDhoLTNWMTh6Ii8+CjxwYXRoIGQ9Ik0yNyAyOGg0TTMzIDI4aDRNMjkgMzZoNiIvPgo8L2c+CjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMjAiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDgiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iNDciIHI9IjIuMiIvPjwvZz4KPC9zdmc+",
+    "page": {
+      "title": "Memory",
+      "titles": { "zh": "记忆" },
+      "file": "page/index.html",
+      "icon": "page/icon.svg"
+    }
+  }
+}

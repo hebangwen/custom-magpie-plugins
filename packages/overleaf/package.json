@@ -1,0 +1,29 @@
+{
+  "name": "magpie-overleaf",
+  "version": "0.2.0",
+  "description": "Magpie plugin: an Overleaf project as agent tools (list projects, read/edit LaTeX, compile, download the PDF, read review comments) via Overleaf's own web + Socket.IO/ShareJS APIs, with no dependency beyond Node",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "magpie",
+    "mcp",
+    "overleaf",
+    "latex",
+    "resume",
+    "cv",
+    "tex"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmZiZjcxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGY3YTNkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMzIgMTFjMTEgNi41IDE1IDEzIDE1IDIxIDAgOS41LTYuNSAxNy0xNSAyMS04LjUtNC0xNS0xMS41LTE1LTIxIDAtOCA0LTE0LjUgMTUtMjF6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjk2Ii8+PHBhdGggZD0iTTMyIDE3LjV2MzUiIHN0cm9rZT0iIzBmN2EzZCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiAyOGw3LTVNMzIgMzZsLTctNU0zMiA0NGw3LTUiIHN0cm9rZT0iIzBmN2EzZCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC43NSIvPjwvc3ZnPgo="
+  }
+}

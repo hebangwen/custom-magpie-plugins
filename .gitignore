@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.DS_Store
+
+# 记忆插件在运行时写给设置页的进度（插件自己生成，不进版本库）
+packages/agent-memory/page/status.js
+packages/agent-memory/page/status.js.tmp-*
+
+# 本地跑出来的音频/响应抓包与备份文件，不进版本库
+*.wav
+*.sse
+*.bak.*
+*.tmp

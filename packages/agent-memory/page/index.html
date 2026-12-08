@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆 · Memory</title>
+<link rel="stylesheet" href="style.css">
+<script src="_magpie/bridge.js"></script>
+<script src="schema.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <h1 data-i18n="page.title">记忆</h1>
+    <p class="lead" data-i18n="page.lead">本机 8 个 agent 的过往会话，切块并向量化，任何 agent 都能召回。</p>
+  </header>
+
+  <div class="settings">
+    <section id="index" class="sect" aria-labelledby="h-index" hidden>
+      <div class="rail">
+        <h2 id="h-index" data-i18n="index.title">索引</h2>
+        <p class="sect-note" data-i18n="index.note">当前提供服务的索引，以及正在进行的重建或切换。</p>
+      </div>
+      <div class="body">
+        <div id="store" class="store" hidden>
+          <p class="store-line">
+            <code id="store-model" class="store-model"></code>
+            <span id="store-scale" class="store-scale"></span>
+          </p>
+          <p id="last-build" class="err" hidden></p>
+          <div id="switch" class="switch" hidden>
+            <p id="switch-head" class="switch-head"></p>
+            <div id="switch-bar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="switch-head">
+              <span id="switch-fill" class="fill"></span>
+            </div>
+            <p id="switch-text" class="switch-text"></p>
+            <p id="switch-note" class="switch-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sect" aria-labelledby="h-sources">
+      <div class="rail">
+        <h2 id="h-sources" data-i18n="sources.title">来源</h2>
+        <p class="sect-note" data-i18n="sources.note">建索引时收哪些会话。</p>
+      </div>
+      <div class="body">
+        <div class="src-head">
+          <span id="src-count" class="src-count" aria-live="polite"></span>
+          <button type="button" id="src-toggle" class="link"></button>
+        </div>
+        <div id="sources" class="sources" role="group" aria-labelledby="h-sources"></div>
+        <p id="src-warn" class="warn" hidden></p>
+        <p class="hint" data-i18n="sources.hint">改动在下次建索引时生效；取消勾选不会删掉已经建好的索引。</p>
+      </div>
+    </section>
+
+    <section class="sect" aria-labelledby="h-recall">
+      <div class="rail">
+        <h2 id="h-recall" data-i18n="recall.title">召回</h2>
+        <p class="sect-note" data-i18n="recall.note">memory_search 的默认值，保存即生效。</p>
+      </div>
+      <div class="body">
+        <div id="recall-fields" class="fields"></div>
+        <p id="live-recall" class="live"></p>
+      </div>
+    </section>
+
+    <section class="sect" aria-labelledby="h-chunk">
+      <div class="rail">
+        <h2 id="h-chunk" data-i18n="chunk.title">分块</h2>
+        <p class="sect-note" data-i18n="chunk.note">建索引时怎么切会话。</p>
+      </div>
+      <div class="body">
+        <div id="chunk-fields" class="fields"></div>
+        <p id="chunk-err" class="err" role="alert" hidden></p>
+        <p id="live-chunk" class="live"></p>
+        <div class="aside">
+          <div class="build">
+            <button type="button" id="rebuild" class="btn build-btn" data-i18n="rebuild.button">重建索引</button>
+            <p id="rebuild-note" class="hint" data-i18n="rebuild.note">重新读取勾选的来源，按当前分块设置重建；期间检索继续可用。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sect" aria-labelledby="h-embed">
+      <div class="rail">
+        <h2 id="h-embed" data-i18n="embed.title">嵌入</h2>
+        <p class="sect-note" data-i18n="embed.note">文本变成向量的接口，默认走本机网关。</p>
+      </div>
+      <div class="body">
+        <div id="embed-fields" class="fields"></div>
+        <p class="hint fields-note" data-i18n="embed.reembed">换模型后保存：后台用新模型重建索引，完成后原子切换；期间检索继续用旧索引。</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p id="status" class="status" role="status" aria-live="polite" data-kind="idle"></p>
+    <div class="acts">
+      <button type="button" id="reset" class="btn" data-i18n="foot.reset">恢复默认</button>
+      <button type="button" id="save" class="btn primary" aria-keyshortcuts="Meta+S Control+S">
+        <span data-i18n="foot.save">保存</span><kbd aria-hidden="true"></kbd>
+      </button>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
